@@ -62,18 +62,17 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            padding: 15px 20px; /* Tăng padding để menu rộng rãi hơn */
+            padding: 15px 20px;
             box-shadow: 0 4px 12px rgba(0,0,0,0.1);
             position: sticky;
             top: 0;
             z-index: 1000;
         }
 
-        /* LOGO GÓC TRÁI - Đã tăng kích thước */
         .nav-logo {
             position: absolute;
-            left: 30px; /* Cách lề trái thêm một chút */
-            height: 60px; /* Tăng từ 40px lên 60px để to rõ hơn */
+            left: 30px;
+            height: 60px;
             width: auto;
             border-radius: 8px;
             transition: 0.3s;
@@ -81,7 +80,20 @@
         
         .nav-logo:hover { transform: scale(1.05); }
 
-        nav a {
+        /* CSS CHO MENU DROPDOWN (SỰ NGHIỆP) */
+        .nav-links {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .nav-links a, .dropbtn {
             text-decoration: none;
             color: #555;
             font-weight: 700;
@@ -89,11 +101,44 @@
             text-transform: uppercase;
             font-size: 0.85rem;
             transition: 0.3s;
+            cursor: pointer;
+            border: none;
+            background: none;
+            display: block;
         }
 
-        nav a:hover { color: var(--secondary-color); }
+        .nav-links a:hover, .dropdown:hover .dropbtn { color: var(--secondary-color); }
 
-        /* Container chứa các Box */
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: white;
+            min-width: 220px;
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.1);
+            z-index: 1;
+            border-radius: 8px;
+            top: 100%;
+            left: 0;
+        }
+
+        .dropdown-content a {
+            color: #333;
+            padding: 12px 16px;
+            text-transform: none; /* Không viết hoa hết để dễ đọc */
+            font-weight: 500;
+            border-bottom: 1px solid #f1f1f1;
+        }
+
+        .dropdown-content a:last-child { border-bottom: none; }
+
+        .dropdown-content a:hover {
+            background-color: #f9f9f9;
+            color: var(--secondary-color);
+        }
+
+        .dropdown:hover .dropdown-content { display: block; }
+
+        /* Các phần còn lại giữ nguyên */
         .main-container {
             max-width: 1100px;
             margin: -50px auto 50px auto;
@@ -195,11 +240,22 @@
 
 <nav>
     <img src="logo.jpg.jpg" class="nav-logo" alt="Logo">
-    <a href="#">Trang chủ</a>
-    <a href="#">Tiểu sử</a>
-    <a href="#">Sự nghiệp</a>
-    <a href="#">Liên hệ</a>
-  <a href="about.html" target="_blank">Về chúng tôi</a>
+    <div class="nav-links">
+        <a href="#">Trang chủ</a>
+        <a href="#">Tiểu sử</a>
+        
+        <div class="dropdown">
+            <span class="dropbtn">Sự nghiệp</span>
+            <div class="dropdown-content">
+                <a href="#">Giai đoạn 1890 - 1911</a>
+                <a href="#">Giai đoạn 1911 - 1920</a>
+                <a href="#">Giai đoạn 1920 - 1969</a>
+            </div>
+        </div>
+
+        <a href="#">Liên hệ</a>
+        <a href="about.html" target="_blank">Về chúng tôi</a>
+    </div>
 </nav>
 
 <div class="main-container">
@@ -216,7 +272,7 @@
 
     <div class="card">
         <h2>Hình Ảnh Tư Liệu</h2>
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+        <div style="display: grid; grid-template-columns: 1fr; gap: 10px;">
             <img src="anh1.jpg.jpg" style="width:100%; border-radius: 8px;" alt="Hình 1">
         </div>
         <p style="font-size: 0.85rem; color: #888; margin-top: 10px;">Những khoảnh khắc lịch sử vô giá về Người.</p>
@@ -251,3 +307,4 @@
 
 </body>
 </html>
+
